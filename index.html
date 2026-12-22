@@ -9,6 +9,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="想你燈">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#171427;--card:#221e3a;--line:#3a3460;--ink:#fbf1ea;--muted:#b4adcf;--glow:#ffb38a;--pink:#ff7fa3;--mint:#8fe3d2;--bad:#ff8a96}
 *{box-sizing:border-box;min-width:0}
@@ -451,5 +454,6 @@ setInterval(() => {
 })();
 }
 </script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body>
 </html>
