@@ -2,458 +2,634 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>想你燈 Love Lamp</title>
-<meta name="theme-color" content="#171427">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fff6f1">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="想你燈">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700&family=Fredoka:wght@500;600&display=swap">
 <style>
-:root{--bg:#171427;--card:#221e3a;--line:#3a3460;--ink:#fbf1ea;--muted:#b4adcf;--glow:#ffb38a;--pink:#ff7fa3;--mint:#8fe3d2;--bad:#ff8a96}
-*{box-sizing:border-box;min-width:0}
-html{color-scheme:dark}
-body{margin:0;min-height:100vh;color:var(--ink);overflow-x:clip;
-  font:16px/1.6 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
-  background:radial-gradient(900px 520px at 50% -8%,#3b2d5c 0%,transparent 62%),var(--bg)}
-.wrap{width:min(1080px,94%);margin:auto;padding:22px 0 40px}
-.btn,input{font:inherit;color:var(--ink);background:#2c2750;border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:44px}
-.btn{cursor:pointer}.btn:hover{border-color:#fff8}.btn:focus-visible,input:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+:root{--bg:#fff6f1;--ink:#3f2b28;--mut:#7a5f5a;--line:#f3e1da;--rose:#e8607a;--rosed:#c43f5d;--pink:#ffe4ea;--soft:#fbe7e1}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#f4e4de;color:var(--ink);font:15px/1.6 "Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rosed);outline-offset:2px}
+.app{max-width:440px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:96px}
+.n{font-family:Fredoka,Nunito,ui-rounded,system-ui,sans-serif;font-weight:600}
+.page{display:none;padding:24px 20px 8px}.page.on{display:block}
+h1{margin:0;font-size:26px;line-height:1.3}
+h2{margin:0;font-size:14px;color:var(--mut)}
+.sub{margin:0;font-size:13px;color:var(--mut)}
+.r{color:var(--rose)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.av{width:48px;height:48px;border-radius:50%;border:0;padding:0;background:#ffe9d9;display:grid;place-items:center;overflow:hidden;flex:none}
+.av.g{background:#f1eef4}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:2px 10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--mut)}
+.badge i{width:7px;height:7px;border-radius:50%;background:#2f9e6b}
+.badge.sim i{background:#e9a23b}.badge.bad i{background:#d9534f}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px}
+.pad{padding:16px}
+.hero{margin-top:14px;padding:16px 14px 18px;text-align:center}
+.scene{display:block;width:100%;height:auto;overflow:visible}
+.hl{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--rosed);min-height:22px}
+.big{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:2px;color:var(--mut)}
+.big b{font-size:56px;line-height:1;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.lampc{padding:14px;text-align:left;display:flex;flex-direction:column;gap:10px}
+.lampc .top{display:flex;align-items:center;justify-content:space-between}
+.lampc .av{width:38px;height:38px}
+.dot{width:22px;height:22px;border-radius:50%;background:#ece3df;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.dot.on{background:#ffb3a7;box-shadow:0 0 0 5px #ffe1e7}
+.lampc b{display:block;font-size:15px}
+.lampc small{display:block;font-size:12px;color:var(--mut);line-height:1.4}
+.lh{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 8px}
+.link{border:0;background:none;padding:6px 0;color:var(--rosed);font-size:14px}
+.list{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px;border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:left;font-size:15px}
+.row:first-child{border-top:0}
+.row .t{width:50px;font-size:16px}
+.grow{flex:1}
+.grow small{display:block;font-size:12px;color:var(--mut)}
+.mut{color:var(--mut)}
+.chip{font-size:12px;color:var(--mut);white-space:nowrap}
+.chip.ok{color:#2f8a5f}
+.act{color:var(--rosed);font-weight:700}
+.empty{padding:18px 16px;color:var(--mut);font-size:14px;text-align:center}
+.foot{margin:14px 4px 0;font-size:12px;color:var(--mut);text-align:center}
+.note{margin:12px 4px 0;font-size:12px;color:var(--mut)}
+.sec{margin:20px 4px 8px;font-size:13px;color:var(--mut)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:22px;background:var(--soft)}
+.seg button{height:36px;border:0;border-radius:18px;background:none;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--rosed);font-weight:700}
+.seg.sm button{height:30px;padding:0 10px;font-size:13px}
+.sw{position:relative;width:50px;height:30px;flex:none;border:0;border-radius:15px;background:#e6d6d1;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{background:var(--rosed)}.sw[aria-checked=true]::after{left:23px}
+.txt{border:0;background:none;text-align:right;color:var(--mut);width:9.5em;padding:4px 0}
+select.txt{width:auto}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border:0;border-radius:27px;background:var(--rosed);color:#fff;font-size:17px;font-weight:700}
+.box{width:100%;height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.box:focus{border-color:var(--rosed);outline:0}
+.err{min-height:22px;margin:10px 4px;color:#b3372f;font-size:14px}
+.calh{display:flex;align-items:center;justify-content:space-between}
+.calh h3{margin:0 0 0 4px;font-size:17px}
+.ib{width:38px;height:38px;border:0;background:none;display:inline-grid;place-items:center;border-radius:12px}
+.ib:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.wk{font-size:12px;color:var(--mut);margin-top:4px}
+.cd{position:relative;height:38px;display:grid;place-items:center}
+.cd svg{position:absolute;left:50%;top:3px;margin-left:-18px}
+.cd span{position:relative;margin-top:-3px;font-size:13px}
+.cd.fut span{color:#a8928c}
+.sum{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.sum p{flex:1;margin:0;font-size:14px}
+.rowh{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--rosed);height:28px}
+.cp{display:flex;align-items:center;gap:14px}
+.avs{display:flex}.avs .av+.av{margin-left:-14px;box-shadow:0 0 0 3px #fff}
+.cp b{display:block;font-size:17px}.cp small{display:block;font-size:13px;color:var(--mut)}
+.pill{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:16px;background:var(--pink);font-size:14px}
+.pill:empty{display:none}
+.tabs{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:10}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--rosed);font-weight:700}
+.sheet{position:fixed;inset:0;z-index:30;overflow:auto;background:var(--bg)}
+.sheet form{max-width:440px;margin:auto;padding:30px 24px 40px}
+.got{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;padding:28px 28px calc(28px + env(safe-area-inset-bottom));background:var(--pink);text-align:center;overflow:auto}
+.got .gtime{align-self:flex-start;margin:0;color:var(--mut)}
+.got h1{font-size:34px;margin-top:20px}
+.got p.gt{margin:12px 0 0;color:var(--mut);font-size:16px;line-height:1.75;white-space:pre-line}
+.got .gb{width:100%;max-width:360px;margin-top:auto;padding-top:24px}
+.got .gb p{margin:12px 0 0;font-size:13px;color:var(--mut)}
 .hide{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:25}
+#hearts i{position:absolute;bottom:-40px;color:var(--rose);font-style:normal;animation:up 3.4s ease-in forwards}
+@keyframes up{to{transform:translate(var(--dx),-110vh) rotate(18deg);opacity:0}}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);max-width:90%;padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;z-index:40}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<style>
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand h1{margin:0;font-size:24px;letter-spacing:.04em;line-height:1.2}
-.brand small{display:block;color:var(--muted);font-size:13px}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--muted);background:#1d1932}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
-.badge.live .dot{background:#9be8ae;box-shadow:0 0 8px #9be8ae}
-.badge.sim .dot{background:#ffd36e;box-shadow:0 0 8px #ffd36e}
-.badge.bad .dot{background:var(--bad)}
-.icon{width:44px;padding:0;font-size:18px}
-</style>
-<header>
-  <div class="brand">
-    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34s-12-7.4-12-16a7 7 0 0 1 12-4.9A7 7 0 0 1 32 18c0 8.6-12 16-12 16z" fill="#ff7fa3"/></svg>
-    <div><h1>想你燈</h1><small id="who">陪伴頁 · 掛著就好，對方摸燈時會通知你</small></div>
+<div class="app">
+<section class="page on" id="home" aria-label="首頁">
+  <div class="hd"><div><p class="sub" id="hDate"></p><h1 id="hTitle"></h1></div><button class="av" id="hAv" data-go="me" aria-label="我的"></button></div>
+  <span class="badge" id="badge"><i></i><span id="badgeT">連線中…</span></span>
+  <div class="card hero"><div id="scene"></div><p class="hl" id="hLine" aria-live="polite"></p>
+    <div class="big"><span id="hTodayL">今天他想了你</span><b class="n" id="hToday">0</b><span>次</span></div></div>
+  <div class="two">
+    <button class="card lampc" data-go="lamp"><span class="top"><span class="av g" id="pAv"></span><span class="dot" id="pDot"></span></span><span><b id="pName"></b><small id="pSub"></small></span></button>
+    <button class="card lampc" data-go="lamp"><span class="top"><span class="av" id="mAv"></span><span class="dot" id="mDot"></span></span><span><b>我的燈</b><small id="mSub"></small></span></button>
   </div>
-  <div class="tools">
-    <span id="badge" class="badge"><span class="dot"></span><span id="badgeText">準備中…</span></span>
-    <button class="btn icon" id="soundBtn" type="button" aria-label="提示音開關" title="提示音">🔔</button>
-    <button class="btn icon" id="notifyBtn" type="button" aria-label="開啟桌面通知" title="桌面通知">💬</button>
-    <button class="btn icon" id="setBtn" type="button" aria-label="設定" title="設定">⚙️</button>
-  </div>
-</header>
-
-<style>
-.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:20px}
-@media (max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
-.hero{position:relative;overflow:hidden;border-radius:30px;border:1px solid var(--line);background:linear-gradient(180deg,#2a2348,#1d1933);min-height:440px;display:grid;place-items:center;padding:24px}
-.halo{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 66%);opacity:.08;transition:opacity .6s;filter:blur(12px)}
-.pal{position:relative;width:min(260px,70vw);transition:transform .4s}
-.pal svg{width:100%;height:auto;display:block;overflow:visible}
-.shade{fill:#8a86ad;transition:fill .5s}
-.eyes-closed{stroke:#3a3460;stroke-width:4;stroke-linecap:round;fill:none}
-.eyes-open,.blush,.mouth-happy{opacity:0;transition:opacity .3s}
-.mouth-calm{stroke:#3a3460;stroke-width:4;stroke-linecap:round;fill:none;transition:opacity .3s}
-.zzz{fill:var(--muted);font:700 22px system-ui;animation:float 3s infinite}
-.hero.lit .halo{opacity:.7}
-.hero.lit .shade{fill:#ffd6b8}
-.hero.lit .eyes-open,.hero.lit .blush,.hero.lit .mouth-happy{opacity:1}
-.hero.lit .eyes-closed,.hero.lit .mouth-calm,.hero.lit .zzz{opacity:0}
-.hero.lit .pal{animation:wiggle .9s ease-in-out 3}
-.hero.lit .shade-glow{opacity:1}
-.shade-glow{opacity:0;transition:opacity .5s}
-.bubble{position:relative;margin-top:14px;text-align:center}
-.bubble strong{display:block;font-size:clamp(22px,4vw,30px);line-height:1.25}
-.bubble span{color:var(--muted);font-size:15px}
-.hero.lit .bubble strong{color:var(--pink)}
-.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.hearts i{position:absolute;bottom:-30px;font-style:normal;color:var(--pink);animation:rise 2.8s ease-out forwards}
-@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-480px) translateX(var(--dx)) scale(1.2);opacity:0}}
-@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-@keyframes float{50%{transform:translateY(-6px)}}
-.side{display:grid;gap:14px;align-content:start}
-.stat{border-radius:24px;border:1px solid var(--line);background:var(--card);padding:16px 18px}
-.stat b{display:block;font-size:clamp(38px,6vw,54px);line-height:1.05;color:var(--pink)}
-.stat.today b{color:var(--glow)}.stat.mine b{color:var(--mint)}
-.stat span{color:var(--muted);font-size:14px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.miles{display:flex;flex-wrap:wrap;gap:8px}
-.miles em{font-style:normal;font-size:13px;padding:5px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--muted)}
-.miles em.got{border-style:solid;border-color:var(--pink);color:var(--ink);background:#ff7fa322}
-</style>
-<section class="top">
-  <div class="hero" id="hero">
-    <div class="halo"></div>
-    <div class="hearts" id="hearts"></div>
-    <div>
-      <div class="pal" id="pal" aria-hidden="true">
-        <svg viewBox="0 0 200 230">
-          <defs><radialGradient id="g" cx="50%" cy="70%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffb38a"/></radialGradient></defs>
-          <text class="zzz" x="150" y="28">z<tspan dx="4" dy="-10" font-size="16">z</tspan></text>
-          <path class="shade" d="M30 118 Q30 28 100 28 Q170 28 170 118 Q170 132 156 132 L44 132 Q30 132 30 118Z"/>
-          <path class="shade-glow" fill="url(#g)" d="M30 118 Q30 28 100 28 Q170 28 170 118 Q170 132 156 132 L44 132 Q30 132 30 118Z"/>
-          <path class="eyes-closed" d="M68 92 q10 8 20 0 M112 92 q10 8 20 0"/>
-          <g class="eyes-open" fill="#3a3460"><circle cx="78" cy="90" r="8"/><circle cx="122" cy="90" r="8"/><circle cx="81" cy="87" r="3" fill="#fff"/><circle cx="125" cy="87" r="3" fill="#fff"/></g>
-          <g class="blush" fill="#ff7fa3" opacity=".7"><ellipse cx="60" cy="108" rx="10" ry="6"/><ellipse cx="140" cy="108" rx="10" ry="6"/></g>
-          <path class="mouth-calm" d="M92 112 h16"/>
-          <path class="mouth-happy" fill="#3a3460" d="M88 106 q12 16 24 0z"/>
-          <rect x="93" y="132" width="14" height="52" fill="#c99a72"/>
-          <rect x="56" y="184" width="88" height="24" rx="12" fill="#b9875f"/>
-        </svg>
-      </div>
-      <div class="bubble"><strong id="bubbleMain">等待對方的想念…</strong><span id="bubbleSub">對方摸一下實體燈，這裡就會亮起來</span></div>
-    </div>
-  </div>
-
-  <div class="side">
-    <div class="stat"><b id="nTotal">0</b><span id="lTotal">對方總共想你</span></div>
-    <div class="pair">
-      <div class="stat today"><b id="nToday">0</b><span>今天想你</span></div>
-      <div class="stat mine"><b id="nSent">0</b><span id="lSent">你想對方</span></div>
-    </div>
-    <div class="stat"><span>想念里程碑</span><div class="miles" id="miles"></div></div>
-  </div>
+  <div class="lh"><h2>最近</h2><button class="link" data-go="diary">想念日記</button></div>
+  <div class="list" id="recent"></div>
+  <p class="foot" id="sentLine"></p>
 </section>
 
-<style>
-.bottom{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:20px}
-@media (max-width:820px){.bottom{grid-template-columns:minmax(0,1fr)}}
-.box{border-radius:24px;border:1px solid var(--line);background:var(--card);padding:18px}
-.box h2{margin:0 0 4px;font-size:18px}
-.box p.note{margin:0 0 10px;color:var(--muted);font-size:13px}
-ol{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
-li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
-li .t{flex:1}li .t small{display:block;color:var(--muted);font-size:13px}
-li .chip{flex:none;font-size:12px;padding:3px 9px;border-radius:999px;background:#2c2750;color:var(--muted)}
-li .chip.ok{background:#8fe3d222;color:var(--mint)}
-li.new{animation:pop .6s}
-@keyframes pop{0%{background:#ff7fa344}100%{background:transparent}}
-.empty{color:var(--muted);font-size:14px;margin:8px 0 0}
-.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:120px;margin-top:12px}
-.hours div{background:#3a3460;border-radius:4px 4px 2px 2px;min-height:3px}
-.hours div.peak{background:var(--pink)}
-.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:4px}
-.foot{margin-top:22px;text-align:center;color:var(--muted);font-size:12px}
-</style>
-<section class="bottom">
-  <div class="box">
-    <h2>想念日記</h2>
-    <p class="note">「燈已亮」表示你的實體燈已收到；「等燈上線」表示燈還沒查到這則。</p>
-    <ol id="diary" aria-live="polite"></ol>
-    <p class="empty" id="diaryEmpty">還沒有紀錄，等對方摸一下燈吧。</p>
+<section class="page" id="diary" aria-label="想念日記">
+  <h1>想念日記</h1>
+  <div class="card pad" style="margin-top:14px">
+    <div class="calh"><h3 id="calT"></h3><div>
+      <button class="ib" id="calPrev" aria-label="上個月"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ib" id="calNext" aria-label="下個月"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="cal wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="cal" id="cal"></div>
+    <div class="sum"><p id="calSum"></p><span id="calCat"></span></div>
   </div>
-  <div class="box">
-    <h2>最常想你的時段</h2>
-    <p class="note" id="peakText">累積幾次想念後，這裡會出現對方最常想你的時間。</p>
-    <div class="hours" id="hours"></div>
-    <div class="axis"><span>0 點</span><span>6</span><span>12</span><span>18</span><span>23 點</span></div>
-  </div>
+  <div id="days"></div>
+  <p class="foot">日記會顯示最近 50 次想念</p>
 </section>
-<p class="foot">網頁只讀取紀錄、不會把訊號標成已讀，所以不會搶走實體燈的訊號 · 115-1 雲端運算與邊緣運算應用 · 第 9 組</p>
+
+<section class="page" id="lamp" aria-label="我的燈">
+  <h1>我的燈</h1><p class="sub" id="lSub"></p>
+  <div class="card pad" style="margin-top:14px"><div id="lampScene"></div>
+    <div class="rowh"><b>亮度</b><b class="n" id="bVal"></b></div>
+    <input type="range" id="bright" min="10" max="100" step="5" aria-label="亮度">
+  </div>
+  <p class="sec">亮法</p>
+  <div class="seg" id="effect"><button data-v="呼吸">呼吸</button><button data-v="恆亮">恆亮</button><button data-v="心跳">心跳</button></div>
+  <div class="list" style="margin-top:14px">
+    <label class="row"><span class="grow">每次亮多久</span><select class="txt" id="dur"><option value="10">10 秒</option><option value="30">30 秒</option><option value="60">1 分鐘</option></select></label>
+    <div class="row"><span class="grow">晚安時段<small>23:00–07:00 只記下來，不亮燈</small></span><button class="sw" id="quiet" role="switch" aria-label="晚安時段"></button></div>
+    <button class="row act" id="preview">預覽收到想念的畫面</button>
+  </div>
+  <p class="note">這些設定先存在這支手機；燈的程式下一個 Sprint 才會讀取。燈目前是單色 LED。</p>
+</section>
+
+<section class="page" id="me" aria-label="我的">
+  <h1>我的</h1>
+  <div class="card pad" style="margin-top:14px"><div class="cp"><span class="avs" id="meAvs"></span><span class="grow"><b id="meNames"></b><small id="meDays"></small></span></div><div class="pill" id="meNext"></div></div>
+  <p class="sec">我們</p>
+  <div class="list">
+    <label class="row"><span class="grow">我的名字</span><input class="txt" id="myName" maxlength="12" placeholder="輸入名字"></label>
+    <label class="row"><span class="grow">他的名字</span><input class="txt" id="peerName" maxlength="12" placeholder="輸入名字"></label>
+    <label class="row"><span class="grow">在一起的日子</span><input class="txt" type="date" id="since"></label>
+    <div class="row"><span class="grow">我的貓</span><div class="seg sm" id="catSeg"><button data-v="milk">奶茶貓</button><button data-v="grey">灰灰貓</button></div></div>
+  </div>
+  <p class="sec">提醒</p>
+  <div class="list">
+    <div class="row"><span class="grow">他想我時跳出通知<small>App 開著時才會通知</small></span><button class="sw" id="notify" role="switch" aria-label="他想我時跳出通知"></button></div>
+    <div class="row"><span class="grow">提示音</span><button class="sw" id="sound" role="switch" aria-label="提示音"></button></div>
+  </div>
+  <p class="sec">燈和連線</p>
+  <div class="list">
+    <div class="row"><span class="grow">我的燈</span><span class="mut" id="meLamp"></span></div>
+    <div class="row"><span class="grow">下一個里程碑</span><span class="mut" id="meMile"></span></div>
+    <button class="row act" id="reset">重新設定燈和金鑰</button>
+  </div>
+  <p class="foot">想你燈 v1.0.0 · 115-1 雲端運算與邊緣運算應用 第 9 組</p>
+</section>
 </div>
 
-<style>
-.overlay{position:fixed;inset:0;background:#0d0b18cc;display:grid;place-items:center;padding:16px;z-index:10}
-.panel{width:min(440px,100%);border-radius:26px;border:1px solid var(--line);background:#221e3a;padding:22px}
-.panel h2{margin:0 0 6px}
-.panel p{margin:0 0 14px;color:var(--muted);font-size:14px}
-.panel label{display:block;font-size:14px;margin:12px 0 6px;color:var(--muted)}
-.panel input{width:100%;font-size:16px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg input{position:absolute;opacity:0}
-.seg span{display:block;text-align:center;padding:10px;border-radius:14px;border:1px solid var(--line);cursor:pointer}
-.seg input:checked+span{border-color:var(--pink);background:#ff7fa322}
-.seg input:focus-visible+span{outline:2px solid var(--glow)}
-.err{color:var(--bad);font-size:14px;min-height:1.4em;margin-top:10px}
-.go{width:100%;margin-top:14px;background:var(--pink);border:0;color:#221e3a;font-weight:700}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2c2750;border:1px solid var(--pink);border-radius:999px;padding:10px 18px;z-index:20;animation:pop 1s}
-</style>
-<div class="overlay hide" id="setup" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-  <form class="panel" id="setupForm">
-    <h2 id="setupTitle">連上你的想你燈</h2>
-    <p>選你的那盞燈並輸入它的金鑰。金鑰只放在這個分頁的記憶體，不會存起來。</p>
-    <label>我是哪一盞燈的主人</label>
-    <div class="seg">
-      <label><input type="radio" name="me" value="A" id="meA"><span>燈 A</span></label>
-      <label><input type="radio" name="me" value="B" id="meB" checked><span>燈 B</span></label>
-    </div>
-    <label for="key">這盞燈的金鑰</label>
-    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="LAMP_KEY_A 或 LAMP_KEY_B 的值">
-    <label for="myName">我的暱稱（可不填）</label>
-    <input id="myName" maxlength="12" placeholder="例如：小睿">
-    <label for="peerName">對方的暱稱（可不填）</label>
-    <input id="peerName" maxlength="12" placeholder="例如：阿傑">
-    <div class="err" id="setupErr"></div>
-    <button class="btn go" type="submit">開始陪伴</button>
+<nav class="tabs" aria-label="主要分頁">
+  <button data-go="home" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M12 17.2c-2.2-1.5-3-2.6-3-3.6a1.5 1.5 0 0 1 3-.5 1.5 1.5 0 0 1 3 .5c0 1-.8 2.1-3 3.6z"/></svg>首頁</button>
+  <button data-go="diary" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M12 17.5c-1.8-1.2-2.5-2-2.5-2.9a1.2 1.2 0 0 1 2.5-.4 1.2 1.2 0 0 1 2.5.4c0 .9-.7 1.7-2.5 2.9z"/></svg>日記</button>
+  <button data-go="lamp" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>燈</button>
+  <button data-go="me" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 9.2L4.6 3.8l4.6 3a9 9 0 0 1 5.6 0l4.6-3-.6 5.4c.9 1.2 1.4 2.6 1.4 4.1 0 4.2-3.7 6.9-8.2 6.9s-8.2-2.7-8.2-6.9c0-1.5.5-2.9 1.4-4.1z"/></svg>我的</button>
+</nav>
+
+<div class="sheet hide" id="setup" role="dialog" aria-modal="true" aria-labelledby="sT">
+  <form id="sForm" novalidate>
+    <h1 id="sT">把紅線牽起來</h1>
+    <p class="sub" style="margin-top:8px;font-size:15px">想你燈只連你們兩個人。選好你的燈，就能收到他的想念。</p>
+    <div id="sScene" style="margin-top:12px"></div>
+    <p class="sec">我的燈是</p>
+    <div class="seg" id="sLamp"><button type="button" data-v="A">燈 A</button><button type="button" data-v="B">燈 B</button></div>
+    <div id="sKeyBox"><p class="sec">燈的金鑰</p><input class="box" id="sKey" type="password" autocomplete="off" placeholder="組員給你的金鑰"></div>
+    <p class="note" id="sSim" hidden>現在沒有連到伺服器，會用預覽模式模擬他摸燈，不用輸入金鑰。</p>
+    <p class="sec">名字</p>
+    <div class="two" style="margin-top:0"><input class="box" id="sMy" maxlength="12" placeholder="我的名字"><input class="box" id="sPeer" maxlength="12" placeholder="他的名字"></div>
+    <p class="err" id="sErr" role="alert"></p>
+    <button class="btn" type="submit">牽起紅線</button>
   </form>
 </div>
 
+<div class="got hide" id="got" role="dialog" aria-modal="true" aria-labelledby="gT">
+  <p class="gtime n" id="gTime"></p>
+  <div id="gArt" style="margin-top:24px"></div>
+  <h1 id="gT"></h1>
+  <p class="gt" id="gTxt"></p>
+  <div class="gb"><button class="btn" id="gOk">收到了 ♡</button><p>想回他，摸一下你的燈就好</p></div>
+</div>
+<div id="hearts" aria-hidden="true"></div>
+
 <script>
-{
+(function () {
 "use strict";
-const $ = id => document.getElementById(id);
-const POLL_MS = 3000, LIT_MS = 6000, MILES = [1, 10, 50, 100, 520, 1000];
-const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-const hash = new URLSearchParams(location.hash.slice(1));
+var $ = function (id) { return document.getElementById(id); };
+var POLL_MS = 3000, LIT_MS = 8000, MILES = [1, 10, 50, 100, 520, 1000];
+var isLocal = ["localhost", "127.0.0.1", "[::1]"].indexOf(location.hostname) >= 0;
+var hash = new URLSearchParams(location.hash.slice(1));
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 
-let prefs = { me: "B", myName: "", peerName: "", sound: true };
-try { Object.assign(prefs, JSON.parse(localStorage.getItem("lovelamp.prefs") || "{}")); } catch {}
-const savePrefs = () => { try { localStorage.setItem("lovelamp.prefs", JSON.stringify(prefs)); } catch {} };
+// ---------- 設定（存在這支手機）----------
+var prefs = { me: "A", myName: "", peerName: "", cat: "milk", since: "", sound: true, notify: false, bright: 70, effect: "心跳", dur: "30", quiet: true };
+try {
+  var old = JSON.parse(localStorage.getItem("lovelamp.prefs") || "{}");
+  ["me", "myName", "peerName", "sound"].forEach(function (k) { if (k in old) prefs[k] = old[k]; });
+  Object.assign(prefs, JSON.parse(localStorage.getItem("lovelamp.v2") || "{}"));
+} catch (e) {}
+function save() { try { localStorage.setItem("lovelamp.v2", JSON.stringify(prefs)); } catch (e) {} }
+function peerOf(me) { return me === "A" ? "B" : "A"; }
+function peer() { return prefs.peerName || "他"; }
+function my() { return prefs.myName || "我"; }
+function otherCat() { return prefs.cat === "milk" ? "grey" : "milk"; }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-let mode = "checking", key = "", timer = 0, busy = false, baseline = null, lastTotal = 0, data = null, litUntil = 0, unseen = 0;
-const peerOf = me => (me === "A" ? "B" : "A");
-const peerLabel = () => prefs.peerName || "燈 " + peerOf(prefs.me) + " 的主人";
+// ---------- 原創小貓（SVG）----------
+var FUR = { milk: { fur: "#fdebd3", belly: "#fffaf3", ear: "#f3b47c", patch: "#f3b47c" },
+            grey: { fur: "#d9d4de", belly: "#f8f6fa", ear: "#d9d4de", stripe: "#9a93a6" } };
+var O = "#4a3530", W = ' stroke="#4a3530" stroke-width="2.4"';
+function cat(k, eyes, heart, tail) {
+  var c = FUR[k], s = "";
+  if (tail !== false) {
+    var d = "M68 86C86 90 94 76 86 64";
+    s += '<path d="' + d + '" fill="none" stroke="' + O + '" stroke-width="10" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + c.fur + '" stroke-width="5.2" stroke-linecap="round"/>';
+  }
+  s += '<ellipse cx="50" cy="79" rx="23" ry="18" fill="' + c.fur + '"' + W + '/><ellipse cx="50" cy="83" rx="12" ry="11" fill="' + c.belly + '"/>';
+  s += '<ellipse cx="41" cy="95" rx="6.5" ry="4.2" fill="' + c.belly + '"' + W + '/><ellipse cx="59" cy="95" rx="6.5" ry="4.2" fill="' + c.belly + '"' + W + '/>';
+  s += '<path d="M23 36L21 11L43 24ZM77 36L79 11L57 24Z" fill="' + c.ear + '"' + W + ' stroke-linejoin="round"/>';
+  s += '<path d="M27.5 29L26.5 18.5L36.5 24.5ZM72.5 29L73.5 18.5L63.5 24.5Z" fill="#f7b5c1" stroke="#f7b5c1" stroke-width="1.5" stroke-linejoin="round"/>';
+  s += '<ellipse cx="50" cy="45" rx="30" ry="25" fill="' + c.fur + '"' + W + '/>';
+  if (c.patch) s += '<ellipse cx="63" cy="35" rx="10" ry="8" fill="' + c.patch + '"/>';
+  if (c.stripe) s += '<path d="M50 22v6M43.5 23l1.2 5M56.5 23l-1.2 5M21.5 43h5.5M22 48h4.5M78.5 43h-5.5M78 48h-4.5" fill="none" stroke="' + c.stripe + '" stroke-width="2.6" stroke-linecap="round"/>';
+  if (eyes === "open") s += '<ellipse cx="39" cy="46" rx="3.4" ry="4.2" fill="' + O + '"/><ellipse cx="61" cy="46" rx="3.4" ry="4.2" fill="' + O + '"/><circle cx="40.2" cy="44.4" r="1.2" fill="#fff"/><circle cx="62.2" cy="44.4" r="1.2" fill="#fff"/>';
+  else s += '<path d="' + (eyes === "happy" ? "M35 47.5Q39 42 43 47.5M57 47.5Q61 42 65 47.5" : "M35 45.5Q39 50 43 45.5M57 45.5Q61 50 65 45.5") + '" fill="none" stroke="' + O + '" stroke-width="2.6" stroke-linecap="round"/>';
+  s += '<ellipse cx="31" cy="54" rx="4.6" ry="2.6" fill="#f8a5b5" opacity=".75"/><ellipse cx="69" cy="54" rx="4.6" ry="2.6" fill="#f8a5b5" opacity=".75"/>';
+  s += '<path d="M47.6 51.6h4.8l-2.4 2.8z" fill="#ea8a9b" stroke="#ea8a9b" stroke-width="1.2" stroke-linejoin="round"/>';
+  s += '<path d="M44.5 56q2.75 2.8 5.5 0q2.75 2.8 5.5 0" fill="none" stroke="' + O + '" stroke-width="1.8" stroke-linecap="round"/>';
+  s += '<path d="M20 52L9 50M20 56L9 58.5M80 52L91 50M80 56L91 58.5" stroke="' + O + '" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>';
+  if (heart) s += '<path d="M50 90C39 82 37 74 43 71.5C46.5 70 49.2 72 50 74.5C50.8 72 53.5 70 57 71.5C63 74 61 82 50 90Z" fill="#e8607a"' + W + ' stroke-linejoin="round"/><ellipse cx="40.5" cy="79" rx="4.6" ry="3.8" fill="' + c.belly + '"' + W + '/><ellipse cx="59.5" cy="79" rx="4.6" ry="3.8" fill="' + c.belly + '"' + W + '/>';
+  return s;
+}
+function place(art, x, y, s, flip) {
+  s = s || 1;
+  return '<g transform="translate(' + (flip ? x + 100 * s : x) + " " + y + ") scale(" + (flip ? -s : s) + " " + s + ')">' + art + "</g>";
+}
+function svg(inner, vb, w, h, label, cls) {
+  return '<svg class="' + (cls || "") + '" viewBox="' + vb + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + label + '">' + inner + "</svg>";
+}
+function head(k, size) { return svg(cat(k, "open", false, false), "8 4 84 76", Math.round(size * .9), Math.round(size * .8), k === "milk" ? "奶茶貓" : "灰灰貓"); }
+var HD = "M0 0.8 C-0.9 0.25 -1.05 -0.45 -0.55 -0.75 C-0.25 -0.93 0 -0.75 0 -0.5 C0 -0.75 0.25 -0.93 0.55 -0.75 C1.05 -0.45 0.9 0.25 0 0.8 Z";
+function heartIcon(fill, size) { return '<svg width="' + size + '" height="' + Math.round(size * .92) + '" viewBox="-1.1 -1.05 2.2 2" aria-hidden="true"><path d="' + HD + '" fill="' + fill + '" stroke="#e8607a" stroke-width=".18"/></svg>'; }
+function heartAt(x, y, s, fill) { return '<path transform="translate(' + x + " " + y + ") scale(" + s + ')" d="' + HD + '" fill="' + fill + '"/>'; }
+function couple(lit) {
+  var hp = "M165 140C140 122 136 94 153 90C160 88.5 165 94 165 100C165 94 170 88.5 177 90C194 94 190 122 165 140Z";
+  var th = "M71 147C100 152 140 150 165 140C140 122 136 94 153 90C160 88.5 165 94 165 100C165 94 170 88.5 177 90C194 94 190 122 165 140C190 150 230 152 259 147";
+  var s = '<ellipse cx="66" cy="151" rx="38" ry="6" fill="#f6e3dc"/><ellipse cx="264" cy="151" rx="38" ry="6" fill="#f6e3dc"/>';
+  s += '<path class="' + (lit ? "beat" : "") + '" d="' + hp + '" fill="' + (lit ? "#ff9fb2" : "#ffe1e7") + '"/>';
+  s += '<path d="' + th + '" fill="none" stroke="#e0485f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  if (lit) s += '<path d="M148 80l-4-6M165 76v-7M182 80l4-6" stroke="#e8607a" stroke-width="2.4" stroke-linecap="round"/>';
+  s += place(cat(prefs.cat, "open"), 12, 52) + place(cat(otherCat(), lit ? "happy" : "open"), 218, 52, 1, true);
+  return svg(s, "0 60 330 98", 330, 98, "兩隻小貓被一條紅線連著，中間繞成一顆心", "scene");
+}
 
-// ---------- 預覽模式：沒有後端時，在瀏覽器內模擬對方偶爾摸燈 ----------
-const sim = {
+// ---------- 預覽模式：沒有後端時，在瀏覽器裡模擬他摸燈 ----------
+var sim = {
   list: [], next: 0,
-  seed() {
-    const now = Date.now(), hrs = [22, 22, 23, 21, 8, 12, 22, 0, 23, 22];
-    hrs.forEach((h, i) => { const d = new Date(now - (i + 1) * 86400000 / 2); d.setHours(h, (i * 7) % 60); this.add(d, true, peerOf(prefs.me)); });
-    for (let i = 0; i < 4; i++) this.add(new Date(now - (i + 1) * 3600000 * 5), true, prefs.me);
+  seed: function () {
+    var now = Date.now(), hrs = [22, 21, 23, 22, 8, 12, 22, 13, 0, 21, 22, 18], i, d;
+    for (i = 0; i < 34; i++) { d = new Date(now - (Math.floor(i * 0.6) + 1) * 864e5); d.setHours(hrs[i % hrs.length], (i * 17) % 60, 0, 0); this.add(d, true, peerOf(prefs.me)); }
+    [8, 12, 13].forEach(function (h) { d = new Date(); d.setHours(h, (h * 7) % 60, 0, 0); if (d < new Date()) sim.add(d, true, peerOf(prefs.me)); });
+    for (i = 0; i < 26; i++) this.add(new Date(now - (i + 1) * 3600000 * 9), true, prefs.me);
+    this.next = now + 7000;
   },
-  add(d, read, from) { this.list.push({ from: "lamp-" + from.toLowerCase(), to: "lamp-" + peerOf(from).toLowerCase(), time: d.toISOString(), read }); },
-  history(me) {
-    const now = Date.now();
-    if (now > this.next) { if (this.next) this.add(new Date(), false, peerOf(me)); this.next = now + 7000 + Math.random() * 7000; }
-    this.list.forEach(s => { if (!s.read && now - Date.parse(s.time) > 3000) s.read = true; });
-    const mine = "lamp-" + me.toLowerCase(), start = new Date(); start.setHours(0, 0, 0, 0);
-    const got = this.list.filter(s => s.to === mine);
+  add: function (d, read, from) { this.list.push({ from: "lamp-" + from.toLowerCase(), to: "lamp-" + peerOf(from).toLowerCase(), time: d.toISOString(), read: read }); },
+  history: function (me) {
+    var now = Date.now();
+    if (this.next && now > this.next) { this.add(new Date(), false, peerOf(me)); this.next = now + 25000 + Math.random() * 20000; }
+    this.list.forEach(function (s) { if (!s.read && now - Date.parse(s.time) > 3000) s.read = true; });
+    var mine = "lamp-" + me.toLowerCase(), start = new Date(); start.setHours(0, 0, 0, 0);
+    var got = this.list.filter(function (s) { return s.to === mine; });
     return { status: 200, body: {
       received: got.length,
-      today: got.filter(s => Date.parse(s.time) >= start).length,
-      sent: this.list.filter(s => s.from === mine).length,
-      recent: got.slice().sort((a, b) => Date.parse(b.time) - Date.parse(a.time)).slice(0, 50) } };
+      today: got.filter(function (s) { return Date.parse(s.time) >= start; }).length,
+      sent: this.list.filter(function (s) { return s.from === mine; }).length,
+      recent: got.slice().sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); }).slice(0, 50) } };
   }
 };
 
-async function fetchHistory(lamp, k) {
-  if (mode === "sim") return sim.history(lamp);
-  const headers = k ? { "X-Lamp-Key": k } : {};
-  const res = await fetch("/api/signals/history?lampId=lamp-" + lamp.toLowerCase(), { headers, cache: "no-store", signal: AbortSignal.timeout(6000) });
-  let body = null;
-  try { body = await res.json(); } catch {}
-  return { status: res.status, body };
+// ---------- 連到雲端 API（唯讀，不會把訊息標成已讀）----------
+var mode = "checking", key = "", timer = 0, busy = false, baseline = null, lastTotal = 0, data = null, litUntil = 0, unseen = 0;
+function fetchHistory(lamp, k) {
+  if (mode === "sim") return Promise.resolve(sim.history(lamp));
+  var headers = k ? { "X-Lamp-Key": k } : {};
+  return fetch("/api/signals/history?lampId=lamp-" + lamp.toLowerCase(), { headers: headers, cache: "no-store", signal: AbortSignal.timeout(6000) })
+    .then(function (res) { return res.json().catch(function () { return null; }).then(function (body) { return { status: res.status, body: body }; }); });
 }
-
-async function detect() {
-  const probe = async path => {
-    try { const r = await fetch(path, { cache: "no-store", signal: AbortSignal.timeout(4000) }); return r.status; }
-    catch { return 0; }
-  };
-  const h = await probe("/api/signals/history?lampId=lamp-a");
-  if (h === 401) return "live";
-  const old = await probe("/api/signals?lampId=lamp-a");
-  return old === 401 ? "old" : "sim";
+function probe(path) {
+  return fetch(path, { cache: "no-store", signal: AbortSignal.timeout(4000) }).then(function (r) { return r.status; }, function () { return 0; });
 }
-
-function setBadge(cls, text) {
-  const b = $("badge"); b.className = "badge " + cls; $("badgeText").textContent = text;
+function detect() {
+  return probe("/api/signals/history?lampId=lamp-a").then(function (h) {
+    if (h === 401) return "live";
+    return probe("/api/signals?lampId=lamp-a").then(function (o) { return o === 401 ? "old" : "sim"; });
+  });
 }
+function setBadge(cls, text) { $("badge").className = "badge " + cls; $("badgeT").textContent = text; }
 
-// ---------- 畫面 ----------
+// ---------- 時間 ----------
+function pad(n) { return (n < 10 ? "0" : "") + n; }
 function parseTime(t) {
   if (!t) return NaN;
   return /[zZ]|[+-]\d\d:?\d\d$/.test(t) ? Date.parse(t) : Date.parse(String(t).replace(/(\.\d{3})\d+/, "$1"));
 }
+function hm(ms) { var d = new Date(ms); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function sod(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function dayDiff(ms) { return Math.round((sod(new Date()) - sod(new Date(ms))) / 864e5); }
+function dayLabel(ms) { var n = dayDiff(ms), d = new Date(ms); return n === 0 ? "今天" : n === 1 ? "昨天" : (d.getMonth() + 1) + " 月 " + d.getDate() + " 日"; }
 function ago(ms) {
-  const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+  var s = Math.max(0, Math.round((Date.now() - ms) / 1000));
   if (s < 10) return "剛剛";
   if (s < 60) return s + " 秒前";
   if (s < 3600) return Math.floor(s / 60) + " 分鐘前";
   if (s < 86400) return Math.floor(s / 3600) + " 小時前";
   return Math.floor(s / 86400) + " 天前";
 }
-function clock(ms) { return new Date(ms).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); }
-
-function renderAll(fresh) {
-  if (!data) return;
-  $("nTotal").textContent = data.received;
-  $("nToday").textContent = data.today;
-  $("nSent").textContent = data.sent;
-  $("lTotal").textContent = peerLabel() + " 總共想你";
-  $("lSent").textContent = (prefs.myName || "你") + " 想對方";
-  $("miles").replaceChildren(...MILES.map(m => {
-    const e = document.createElement("em"); e.textContent = m === 520 ? "520 次 ♥" : m + " 次";
-    if (data.received >= m) e.className = "got"; return e;
-  }));
-  const list = Array.isArray(data.recent) ? data.recent : [];
-  $("diaryEmpty").classList.toggle("hide", list.length > 0);
-  $("diary").replaceChildren(...list.slice(0, 30).map((s, i) => {
-    const ms = parseTime(s.time), li = document.createElement("li");
-    if (i < fresh) li.className = "new";
-    const icon = document.createElement("span"); icon.textContent = "💗";
-    const t = document.createElement("div"); t.className = "t";
-    t.append(peerLabel() + " 想你了");
-    const sm = document.createElement("small"); sm.dataset.ms = ms; sm.textContent = ago(ms) + " · " + clock(ms); t.append(sm);
-    const chip = document.createElement("span"); chip.className = "chip" + (s.read ? " ok" : "");
-    chip.textContent = s.read ? "燈已亮 ✓" : "等燈上線";
-    li.append(icon, t, chip); return li;
-  }));
-  const counts = Array(24).fill(0);
-  list.forEach(s => { const ms = parseTime(s.time); if (!isNaN(ms)) counts[new Date(ms).getHours()]++; });
-  const max = Math.max(...counts);
-  $("hours").replaceChildren(...counts.map((c, h) => {
-    const d = document.createElement("div");
-    d.style.height = (max ? Math.max(3, c / max * 100) : 3) + "%";
-    if (max && c === max) d.className = "peak";
-    d.title = h + " 點：" + c + " 次"; return d;
-  }));
-  $("peakText").textContent = list.length >= 3
-    ? peerLabel() + " 最常在 " + counts.indexOf(max) + " 點想你（最近 " + list.length + " 次）"
-    : "累積幾次想念後，這裡會出現對方最常想你的時間。";
+function together() {
+  if (!/^\d{4}-\d\d-\d\d$/.test(prefs.since)) return 0;
+  var p = prefs.since.split("-"), s = new Date(+p[0], p[1] - 1, +p[2]);
+  return Math.round((sod(new Date()) - s) / 864e5) + 1;
+}
+function nextDay() {
+  var days = together();
+  if (!days) return null;
+  if (days < 1) return { label: "在一起的第一天", left: 1 - days };
+  var p = prefs.since.split("-"), today = sod(new Date());
+  var n100 = (Math.floor(days / 100) + 1) * 100, best = { label: "在一起第 " + n100 + " 天", left: n100 - days };
+  var y = today.getFullYear(), a = new Date(y, p[1] - 1, +p[2]);
+  if (a <= today) a = new Date(++y, p[1] - 1, +p[2]);
+  var left = Math.round((a - today) / 864e5);
+  if (left < best.left) best = { label: (y - p[0]) + " 週年", left: left };
+  return best;
 }
 
-function renderHero() {
-  const lit = litUntil > Date.now();
-  $("hero").classList.toggle("lit", lit);
-  if (lit) return;
-  $("bubbleMain").textContent = mode === "old" ? "後端需要更新" : "等待" + (prefs.peerName || "對方") + "的想念…";
-  $("bubbleSub").textContent = mode === "old" ? "請更新到含 /api/signals/history 的版本"
-    : data && data.recent && data.recent.length ? "上一次是 " + ago(parseTime(data.recent[0].time)) : "對方摸一下實體燈，這裡就會亮起來";
+// ---------- 畫面 ----------
+var lastLit = null, calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+function list() { return data && Array.isArray(data.recent) ? data.recent : []; }
+function chip(s) { return s.read ? '<span class="chip ok">燈亮了 ✓</span>' : '<span class="chip">等燈收到</span>'; }
+function rows(items) {
+  return items.map(function (s) {
+    var ms = parseTime(s.time);
+    return '<div class="row">' + heartIcon("#e8607a", 14) + '<span class="t n">' + hm(ms) + '</span><span class="grow">' + esc(peer()) + "想你</span>" + chip(s) + "</div>";
+  }).join("");
+}
+function renderLine() {
+  var lit = litUntil > Date.now(), r = list()[0];
+  if (lit !== lastLit) { lastLit = lit; $("scene").innerHTML = couple(lit); $("mDot").className = "dot" + (lit ? " on" : ""); }
+  var a = r ? ago(parseTime(r.time)) : "";
+  $("hLine").textContent = mode === "old" ? "後端版本太舊，需要更新" : lit ? peer() + "剛剛想你了" : r ? peer() + (/^\d/.test(a) ? " " : "") + a + "想你了" : "等" + peer() + "摸一下燈";
+}
+function renderHome() {
+  var now = new Date(), d = together();
+  $("hDate").textContent = (now.getMonth() + 1) + " 月 " + now.getDate() + " 日" + (d > 0 ? " · 在一起第 " + d + " 天" : "");
+  $("hTitle").innerHTML = esc(my()) + ' <span class="r">♡</span> ' + esc(peer());
+  $("hAv").innerHTML = head(prefs.cat, 48);
+  $("hAv").className = "av" + (prefs.cat === "grey" ? " g" : "");
+  $("pAv").innerHTML = head(otherCat(), 38); $("pAv").className = "av" + (otherCat() === "grey" ? " g" : "");
+  $("mAv").innerHTML = head(prefs.cat, 38); $("mAv").className = "av" + (prefs.cat === "grey" ? " g" : "");
+  $("pName").textContent = peer() + "的燈";
+  $("hTodayL").textContent = "今天" + peer() + "想了你";
+  var items = list();
+  $("hToday").textContent = data ? data.today : 0;
+  $("pSub").textContent = "燈 " + peerOf(prefs.me) + " · 想了你 " + (data ? data.received : 0) + " 次";
+  $("mSub").textContent = "燈 " + prefs.me + " · " + (items[0] ? (items[0].read ? "最新一則已亮" : "等燈收到") : "還沒有想念");
+  $("recent").innerHTML = items.length ? rows(items.slice(0, 3)) : '<p class="empty">' + esc(peer()) + "摸一下他的燈，這裡就會出現</p>";
+  $("sentLine").textContent = data ? "你想了" + peer() + " " + data.sent + " 次 · 摸一下你的燈就會傳給" + peer() : "";
+  lastLit = null; renderLine();
+}
+function renderDiary() {
+  var items = list(), counts = {}, hours = new Array(24).fill(0), y = calMonth.getFullYear(), m = calMonth.getMonth(), monthN = 0;
+  items.forEach(function (s) {
+    var ms = parseTime(s.time); if (isNaN(ms)) return;
+    var d = new Date(ms), k = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+    counts[k] = (counts[k] || 0) + 1; hours[d.getHours()]++;
+    if (d.getFullYear() === y && d.getMonth() === m) monthN++;
+  });
+  $("calT").innerHTML = '<span class="n">' + y + '</span> 年 <span class="n">' + (m + 1) + "</span> 月";
+  var now = new Date(), first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate(), html = "", i;
+  for (i = 0; i < first; i++) html += '<span class="cd"></span>';
+  for (i = 1; i <= days; i++) {
+    var n = counts[y + "-" + m + "-" + i] || 0, isToday = y === now.getFullYear() && m === now.getMonth() && i === now.getDate();
+    var fut = new Date(y, m, i) > now, fill = n >= 4 ? "#f27b93" : n >= 2 ? "#ffb8c6" : n >= 1 ? "#ffe1e7" : "none";
+    html += '<span class="cd' + (fut ? " fut" : "") + '" title="' + (m + 1) + "/" + i + "：" + n + ' 次"><svg width="36" height="33" viewBox="-1.1 -1.05 2.2 2" aria-hidden="true"><path d="' + HD + '" fill="' + fill + '" stroke="' + (isToday ? "#3f2b28" : "none") + '" stroke-width=".1"/></svg><span class="n" style="font-weight:' + (isToday ? 700 : 500) + '">' + i + "</span></span>";
+  }
+  $("cal").innerHTML = html;
+  $("calNext").disabled = y === now.getFullYear() && m === now.getMonth();
+  var max = Math.max.apply(null, hours);
+  $("calSum").innerHTML = "這個月" + esc(peer()) + '想了你 <b class="n r">' + monthN + "</b> 次" + (items.length >= 3 ? "，最常在 " + hours.indexOf(max) + " 點左右。" : "。");
+  $("calCat").innerHTML = svg(cat(otherCat(), "sleep"), "0 6 100 94", 46, 43, "睡著的小貓");
+  var groups = [], cur = null;
+  items.slice(0, 30).forEach(function (s) {
+    var ms = parseTime(s.time), lab = dayLabel(ms);
+    if (!cur || cur.lab !== lab) { cur = { lab: lab, items: [] }; groups.push(cur); }
+    cur.items.push(s);
+  });
+  $("days").innerHTML = groups.length ? groups.map(function (g) {
+    return '<p class="sec" style="font-weight:700">' + g.lab + " · " + g.items.length + ' 次</p><div class="list">' + rows(g.items) + "</div>";
+  }).join("") : '<p class="sec">還沒有想念紀錄</p>';
+}
+function lampScene() {
+  var c = "#ffb3a7", o = (prefs.bright / 100).toFixed(2), s = "";
+  s += '<circle cx="118" cy="52" r="46" fill="' + c + '" opacity="' + (prefs.bright / 100 * .35).toFixed(2) + '"/>';
+  s += '<ellipse cx="118" cy="104" rx="48" ry="6" fill="#f6e3dc"/>';
+  s += '<ellipse cx="118" cy="97" rx="22" ry="6" fill="#f6dcd3"' + W + '/><rect x="115" y="64" width="6" height="32" rx="3" fill="#f6dcd3"' + W + "/>";
+  s += '<path d="M98 30H138L152 68H84Z" fill="#fff2ee"' + W + ' stroke-linejoin="round"/><path d="M98 30H138L152 68H84Z" fill="' + c + '" opacity="' + o + '"/><path d="M98 30H138L152 68H84Z" fill="none"' + W + ' stroke-linejoin="round"/>';
+  s += place(cat(prefs.cat, "happy"), 176, 22, .82);
+  return svg(s, "40 10 260 102", 260, 102, "亮著的燈，小貓坐在旁邊", "scene");
+}
+function pressed(id, v) { [].forEach.call($(id).querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }
+function renderLamp() {
+  $("lSub").textContent = "燈 " + prefs.me + " · " + (mode === "sim" ? "預覽模式" : mode === "live" ? "已連上伺服器" : "連線中");
+  $("lampScene").innerHTML = lampScene();
+  $("bright").value = prefs.bright; $("bVal").textContent = prefs.bright + "%";
+  pressed("effect", prefs.effect);
+  $("dur").value = String(prefs.dur);
+  $("quiet").setAttribute("aria-checked", String(!!prefs.quiet));
+}
+function renderMe() {
+  var d = together(), nx = nextDay(), miles = data ? data.received : 0, next = MILES.filter(function (x) { return x > miles; })[0];
+  $("meAvs").innerHTML = '<span class="av' + (prefs.cat === "grey" ? " g" : "") + '">' + head(prefs.cat, 52) + '</span><span class="av' + (otherCat() === "grey" ? " g" : "") + '">' + head(otherCat(), 52) + "</span>";
+  $("meNames").innerHTML = esc(my()) + ' <span class="r">♡</span> ' + esc(peer());
+  $("meDays").textContent = (d > 0 ? "在一起第 " + d + " 天 · " : "") + "被想了 " + miles + " 次";
+  $("meNext").innerHTML = nx ? heartIcon("#e8607a", 14) + '<span class="grow">' + nx.label + '</span><b class="r">還有 <span class="n">' + nx.left + "</span> 天</b>" : "";
+  [["myName", prefs.myName], ["peerName", prefs.peerName], ["since", prefs.since]].forEach(function (p) { if (document.activeElement !== $(p[0])) $(p[0]).value = p[1]; });
+  pressed("catSeg", prefs.cat);
+  $("notify").setAttribute("aria-checked", String(!!prefs.notify));
+  $("sound").setAttribute("aria-checked", String(!!prefs.sound));
+  $("meLamp").textContent = "燈 " + prefs.me + (mode === "sim" ? "（預覽）" : "");
+  $("meMile").textContent = next ? next + " 次 · 還差 " + (next - miles) + " 次" : "全部達成";
+}
+function renderAll() { renderHome(); renderDiary(); renderLamp(); renderMe(); }
+function go(p) {
+  [].forEach.call(document.querySelectorAll(".page"), function (s) { s.classList.toggle("on", s.id === p); });
+  [].forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.setAttribute("aria-selected", String(b.dataset.go === p)); });
+  window.scrollTo(0, 0);
 }
 
-// ---------- 可愛的提醒 ----------
-let audio = null;
+// ---------- 他想你時的提醒 ----------
+var audio = null;
 function chime() {
   if (!prefs.sound) return;
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    [880, 1175, 1568].forEach((f, i) => {
-      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .14;
+    [880, 1175, 1568].forEach(function (f, i) {
+      var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .14;
       o.type = "sine"; o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .5);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .5);
       o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .55);
     });
-  } catch {}
+  } catch (e) {}
 }
 function hearts(n) {
-  const box = $("hearts");
-  for (let i = 0; i < Math.min(30, 10 + n * 4); i++) {
-    const h = document.createElement("i");
-    h.textContent = ["♥", "💗", "💕"][i % 3];
+  for (var i = 0; i < Math.min(24, 8 + n * 4); i++) {
+    var h = document.createElement("i");
+    h.textContent = "♥";
     h.style.left = (5 + Math.random() * 90) + "%";
-    h.style.fontSize = (16 + Math.random() * 22) + "px";
+    h.style.fontSize = (16 + Math.random() * 20) + "px";
     h.style.animationDelay = (Math.random() * .9) + "s";
     h.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
-    box.append(h); setTimeout(() => h.remove(), 4000);
+    $("hearts").append(h);
+    setTimeout(h.remove.bind(h), 4500);
   }
 }
 function toast(text) {
-  const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
-  document.body.append(t); setTimeout(() => t.remove(), 3500);
+  var t = document.createElement("div"); t.className = "toast"; t.textContent = text;
+  document.body.append(t); setTimeout(function () { t.remove(); }, 3500);
+}
+function showGot(n, preview) {
+  var art = '<ellipse cx="110" cy="214" rx="62" ry="9" fill="#f9cdd6"/>' + place(cat(otherCat(), "happy", true), 10, 10, 2) +
+    heartAt(28, 40, 9, "#e8607a") + heartAt(200, 22, 12, "#ff9fb2") + heartAt(214, 96, 7, "#e8607a") + heartAt(12, 120, 6, "#ff9fb2");
+  $("gArt").innerHTML = svg(art, "0 10 230 216", 210, 197, "小貓抱著一顆愛心");
+  $("gTime").textContent = hm(Date.now());
+  $("gT").textContent = peer() + "在想你";
+  $("gTxt").textContent = preview ? "這是預覽畫面。\n" + peer() + "摸一下他的燈時，\n你的手機就會像這樣提醒你。"
+    : peer() + "剛剛摸了一下他的燈" + (n > 1 ? "（" + n + " 下）" : "") + "，\n你桌上的燈也跟著亮了。\n這是" + peer() + "今天第 " + (data ? data.today : n) + " 次想你。";
+  $("got").classList.remove("hide");
+  hearts(n);
+  $("gOk").focus();
 }
 function celebrate(n, before, after) {
   litUntil = Date.now() + LIT_MS;
-  $("bubbleMain").textContent = (prefs.peerName || "對方") + " 想你了！" + (n > 1 ? " ×" + n : "");
-  $("bubbleSub").textContent = "剛剛摸了一下燈 · 今天第 " + data.today + " 次";
-  hearts(n); chime();
-  try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch {}
+  renderAll(); showGot(n, false); chime();
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
   if (document.hidden) {
     unseen += n;
-    try { if ("Notification" in window && Notification.permission === "granted") new Notification("想你燈 💗", { body: (prefs.peerName || "對方") + " 想你了！" }); } catch {}
+    try { if (prefs.notify && "Notification" in window && Notification.permission === "granted") new Notification("想你燈", { body: peer() + "在想你 ♡" }); } catch (e) {}
   }
-  const m = MILES.find(x => before < x && after >= x);
-  if (m) setTimeout(() => toast("🎉 " + peerLabel() + " 已經想你 " + m + " 次了！"), 1200);
+  var m = MILES.filter(function (x) { return before < x && after >= x; })[0];
+  if (m) setTimeout(function () { toast(peer() + "已經想你 " + m + " 次了！"); }, 1500);
 }
 
-// ---------- 輪詢（唯讀，不會標記已讀）----------
-async function poll() {
+// ---------- 每 3 秒問一次雲端 ----------
+function poll() {
   if (busy) return;
   busy = true;
-  try {
-    const r = await fetchHistory(prefs.me, key);
+  fetchHistory(prefs.me, key).then(function (r) {
     if (r.status === 401) { stop(); openSetup("金鑰不對，請再確認一次（401）"); return; }
     if (r.status !== 200 || !r.body) throw new Error("HTTP " + r.status);
     data = r.body;
-    const total = Number(data.received) || 0;
-    if (baseline === null) { baseline = total; lastTotal = total; renderAll(0); }
-    else if (total > lastTotal) { const n = total - lastTotal; renderAll(n); celebrate(n, lastTotal, total); lastTotal = total; }
-    else { lastTotal = total; renderAll(0); }
-    setBadge(mode === "sim" ? "sim" : "live", mode === "sim" ? "預覽模式（模擬對方摸燈）" : "陪伴中 · 每 3 秒更新");
-  } catch (e) {
-    setBadge("bad", "連線中斷，重試中…");
-  } finally { busy = false; }
+    var total = Number(data.received) || 0;
+    if (baseline === null) { baseline = total; lastTotal = total; renderAll(); }
+    else if (total > lastTotal) { var n = total - lastTotal, b = lastTotal; lastTotal = total; celebrate(n, b, total); }
+    else { lastTotal = total; renderHome(); renderDiary(); renderMe(); }
+    setBadge(mode === "sim" ? "sim" : "live", mode === "sim" ? "預覽模式 · 模擬" + peer() + "摸燈" : "陪伴中 · 每 3 秒更新");
+  }).catch(function () { setBadge("bad", "連線中斷，重試中…"); })
+    .then(function () { busy = false; });
 }
-function start() {
-  stop(); baseline = null; data = null;
-  $("who").textContent = (prefs.myName || "我") + " 的燈 " + prefs.me + " · 掛著就好，對方摸燈時會通知你";
-  poll(); timer = setInterval(poll, POLL_MS);
-}
+function start() { stop(); baseline = null; poll(); timer = setInterval(poll, POLL_MS); }
 function stop() { clearInterval(timer); timer = 0; }
 
-// ---------- 設定 ----------
+// ---------- 第一次設定 ----------
+var sLampV = prefs.me;
 function openSetup(msg) {
-  $(prefs.me === "A" ? "meA" : "meB").checked = true;
-  $("myName").value = prefs.myName; $("peerName").value = prefs.peerName;
-  $("setupErr").textContent = msg || "";
-  $("setup").classList.remove("hide"); $("key").focus();
+  sLampV = prefs.me; pressed("sLamp", sLampV);
+  var s = '<ellipse cx="66" cy="121" rx="36" ry="5.5" fill="#f6e3dc"/><path d="M73 118C120 132 150 92 200 100S280 118 326 86" fill="none" stroke="#e0485f" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M73 118C100 126 118 118 132 108" fill="none" stroke="#e0485f" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path transform="translate(330 80) scale(7)" d="' + HD + '" fill="#ffd3dc" stroke="#e0485f" stroke-width=".3"/>' + place(cat(prefs.cat, "open"), 20, 26, .95);
+  $("sScene").innerHTML = svg(s, "0 24 342 104", 342, 104, "小貓牽著紅線的一端", "scene");
+  $("sMy").value = prefs.myName; $("sPeer").value = prefs.peerName;
+  $("sKeyBox").hidden = mode === "sim"; $("sSim").hidden = mode !== "sim";
+  $("sErr").textContent = msg || "";
+  $("setup").classList.remove("hide");
 }
-$("setupForm").addEventListener("submit", async e => {
+$("sLamp").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { sLampV = b.dataset.v; pressed("sLamp", sLampV); } });
+$("sForm").addEventListener("submit", function (e) {
   e.preventDefault();
-  const me = $("meA").checked ? "A" : "B", k = $("key").value.trim();
-  if (mode !== "sim" && !k) { $("setupErr").textContent = "請輸入金鑰"; return; }
-  prefs.me = me; prefs.myName = $("myName").value.trim(); prefs.peerName = $("peerName").value.trim(); savePrefs();
-  if (mode !== "sim") {
-    const r = await fetchHistory(me, k).catch(() => ({ status: 0 }));
-    if (r.status !== 200) { $("setupErr").textContent = r.status === 401 ? "金鑰不對（401）" : "連不到伺服器，請稍後再試"; return; }
-    key = k;
-  }
-  $("key").value = ""; $("setup").classList.add("hide");
-  if (mode === "sim" && !sim.list.length) sim.seed();
-  chime(); start();
+  var k = $("sKey").value.trim();
+  if (mode !== "sim" && !k) { $("sErr").textContent = "請輸入燈的金鑰"; return; }
+  var finish = function () {
+    prefs.me = sLampV; prefs.myName = $("sMy").value.trim(); prefs.peerName = $("sPeer").value.trim(); save();
+    $("sKey").value = ""; $("setup").classList.add("hide");
+    if (mode === "sim" && !sim.list.length) sim.seed();
+    chime(); renderAll(); start();
+  };
+  if (mode === "sim") { finish(); return; }
+  fetchHistory(sLampV, k).catch(function () { return { status: 0 }; }).then(function (r) {
+    if (r.status !== 200) { $("sErr").textContent = r.status === 401 ? "金鑰不對（401）" : "連不到伺服器，請稍後再試"; return; }
+    key = k; finish();
+  });
 });
-$("setBtn").onclick = () => openSetup("");
-$("soundBtn").onclick = () => { prefs.sound = !prefs.sound; savePrefs(); $("soundBtn").textContent = prefs.sound ? "🔔" : "🔕"; if (prefs.sound) chime(); };
-$("notifyBtn").onclick = async () => {
-  if (!("Notification" in window)) { toast("這個瀏覽器不支援桌面通知"); return; }
-  try { const p = await Notification.requestPermission(); toast(p === "granted" ? "已開啟：切到別的分頁也會通知你" : "沒有開啟桌面通知"); }
-  catch { toast("無法開啟桌面通知"); }
+
+// ---------- 按鈕 ----------
+[].forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.addEventListener("click", function () { go(b.dataset.go); }); });
+$("calPrev").onclick = function () { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderDiary(); };
+$("calNext").onclick = function () { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderDiary(); };
+$("bright").addEventListener("input", function () { prefs.bright = +this.value; save(); $("bVal").textContent = prefs.bright + "%"; $("lampScene").innerHTML = lampScene(); });
+$("effect").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { prefs.effect = b.dataset.v; save(); pressed("effect", prefs.effect); } });
+$("dur").addEventListener("change", function () { prefs.dur = this.value; save(); });
+$("quiet").onclick = function () { prefs.quiet = !prefs.quiet; save(); renderLamp(); };
+$("preview").onclick = function () { chime(); showGot(1, true); };
+["myName", "peerName", "since"].forEach(function (id) { $(id).addEventListener("input", function () { prefs[id] = this.value.trim(); save(); renderAll(); }); });
+$("catSeg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { prefs.cat = b.dataset.v; save(); renderAll(); } });
+$("sound").onclick = function () { prefs.sound = !prefs.sound; save(); renderMe(); if (prefs.sound) chime(); };
+$("notify").onclick = function () {
+  if (prefs.notify) { prefs.notify = false; save(); renderMe(); return; }
+  if (!("Notification" in window)) { toast("這個瀏覽器不支援通知"); return; }
+  Notification.requestPermission().then(function (p) {
+    prefs.notify = p === "granted"; save(); renderMe();
+    toast(prefs.notify ? "好了，他想你時會跳出通知" : "沒有開啟通知");
+  }, function () { toast("無法開啟通知"); });
 };
-document.addEventListener("visibilitychange", () => { if (!document.hidden) unseen = 0; });
-// 瀏覽器規定要先有一次點擊才能出聲：第一次點畫面時就把聲音準備好。
-document.addEventListener("pointerdown", () => {
-  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
-}, { once: true });
-setInterval(() => {
-  renderHero();
-  document.title = unseen && document.hidden ? (Date.now() / 1000 % 2 < 1 ? "💗 (" + unseen + ") 想你了！" : "想你燈 Love Lamp") : "想你燈 Love Lamp";
-  document.querySelectorAll("#diary small[data-ms]").forEach(s => { const ms = +s.dataset.ms; s.textContent = ago(ms) + " · " + clock(ms); });
+$("reset").onclick = function () { openSetup(""); };
+$("gOk").onclick = function () { $("got").classList.add("hide"); };
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("got").classList.add("hide"); });
+document.addEventListener("visibilitychange", function () { if (!document.hidden) unseen = 0; });
+document.addEventListener("pointerdown", function () { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {} }, { once: true });
+setInterval(function () {
+  renderLine();
+  document.title = unseen && document.hidden ? (Date.now() / 1000 % 2 < 1 ? "♡ (" + unseen + ") 他在想你" : "想你燈 Love Lamp") : "想你燈 Love Lamp";
 }, 1000);
 
-// ---------- 開始 ----------
-(async () => {
-  $("soundBtn").textContent = prefs.sound ? "🔔" : "🔕";
-  if (/^[ab]$/i.test(hash.get("lamp") || "")) { prefs.me = hash.get("lamp").toUpperCase(); savePrefs(); }
-  mode = await detect();
-  if (mode === "old") { setBadge("bad", "後端版本太舊"); renderHero(); return; }
-  if (mode === "sim") {
-    setBadge("sim", "預覽模式（沒有連到後端）");
-    sim.seed(); start(); return;
-  }
-  setBadge("live", "已連上伺服器");
-  const k = isLocal ? (hash.get("key") || "") : "";
-  if (k) {
-    const r = await fetchHistory(prefs.me, k).catch(() => ({ status: 0 }));
-    if (r.status === 200) { key = k; start(); return; }
-  }
-  openSetup("");
-})();
+// ---------- 可以安裝成手機 App（GitHub Pages 上）----------
+var icon = document.createElement("link"); icon.rel = "icon";
+icon.href = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 4 84 76">' + cat("milk", "open", false, false) + "</svg>");
+document.head.append(icon);
+if (/github\.io$/.test(location.hostname)) {
+  var mf = document.createElement("link"); mf.rel = "manifest"; mf.href = "manifest.webmanifest"; document.head.append(mf);
+  var ap = document.createElement("link"); ap.rel = "apple-touch-icon"; ap.href = "icon-192.png"; document.head.append(ap);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 }
+
+// ---------- 開始 ----------
+if (/^[ab]$/i.test(hash.get("lamp") || "")) { prefs.me = hash.get("lamp").toUpperCase(); save(); }
+renderAll();
+detect().then(function (m) {
+  mode = m; renderLamp(); renderMe();
+  if (mode === "old") { setBadge("bad", "後端版本太舊"); renderLine(); return; }
+  if (mode === "sim") { setBadge("sim", "預覽模式（沒有連到伺服器）"); sim.seed(); start(); return; }
+  setBadge("live", "已連上伺服器");
+  var k = isLocal ? (hash.get("key") || "") : "";
+  if (!k) { openSetup(""); return; }
+  fetchHistory(prefs.me, k).catch(function () { return { status: 0 }; }).then(function (r) {
+    if (r.status === 200) { key = k; start(); } else openSetup("");
+  });
+});
+})();
 </script>
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 {
   "name": "想你燈 Love Lamp",
   "short_name": "想你燈",
-  "description": "對方摸燈時用可愛的方式提醒你，並記錄對方想你的次數",
+  "description": "兩個人、兩盞燈：他摸一下燈，你的手機就會用小貓提醒你，還會記錄他想你的次數",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#171427",
-  "theme_color": "#171427",
+  "background_color": "#fff6f1",
+  "theme_color": "#fff6f1",
   "lang": "zh-Hant",
   "icons": [
     {
