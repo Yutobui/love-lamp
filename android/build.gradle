@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+// 所有檔案都放在 android/ 這一層；打包前先整理成 Android 要的資料夾
+def gen = layout.buildDirectory.dir('gen').get().asFile
+delete gen
+copy { from 'MainActivity.java'; into "$gen/java/io/github/yutobui/lovelamp" }
+copy { from '../index.html', 'bridge.js'; into "$gen/assets" }
+copy { from '../icon-512.png'; into "$gen/res/drawable-nodpi"; rename { 'cat.png' } }
+copy { from 'ic_launcher.xml'; into "$gen/res/mipmap-anydpi-v26" }
+copy { from 'ic_heart.xml', 'ic_foreground.xml'; into "$gen/res/drawable" }
+
+android {
+    namespace 'io.github.yutobui.lovelamp'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'io.github.yutobui.lovelamp'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDirs = ["$gen/java"]
+        res.srcDirs = ["$gen/res"]
+        assets.srcDirs = ["$gen/assets"]
+    }
+    lint { abortOnError false }
+}
