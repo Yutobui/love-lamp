@@ -155,10 +155,10 @@ input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--rosed);height:
   <div class="seg" id="effect"><button data-v="呼吸">呼吸</button><button data-v="恆亮">恆亮</button><button data-v="心跳">心跳</button></div>
   <div class="list" style="margin-top:14px">
     <label class="row"><span class="grow">每次亮多久</span><select class="txt" id="dur"><option value="10">10 秒</option><option value="30">30 秒</option><option value="60">1 分鐘</option></select></label>
-    <div class="row"><span class="grow">晚安時段<small>23:00–07:00 只記下來，不亮燈</small></span><button class="sw" id="quiet" role="switch" aria-label="晚安時段"></button></div>
+    <div class="row"><span class="grow">晚安時段<small>23:00–07:00 先不亮，早上再亮一次</small></span><button class="sw" id="quiet" role="switch" aria-label="晚安時段"></button></div>
     <button class="row act" id="preview">預覽收到想念的畫面</button>
   </div>
-  <p class="note">這些設定先存在這支手機；燈的程式下一個 Sprint 才會讀取。燈目前是單色 LED。</p>
+  <p class="note">連上伺服器時，設定會傳到燈上（約 30 秒內生效）；預覽模式只存在這支手機。燈是單色 LED。</p>
 </section>
 
 <section class="page" id="me" aria-label="我的">
@@ -234,6 +234,31 @@ try {
   ["me", "myName", "peerName", "sound"].forEach(function (k) { if (k in old) prefs[k] = old[k]; });
   Object.assign(prefs, JSON.parse(localStorage.getItem("lovelamp.v2") || "{}"));
 } catch (e) {}
+// ---------- 燈的設定和伺服器同步（#43）----------
+var EFFECT = { "呼吸": "breathe", "恆亮": "steady", "心跳": "heartbeat" }, pushTimer = 0;
+function settingsApi(method, body) {
+  var headers = { "X-Lamp-Key": key };
+  if (body) headers["Content-Type"] = "application/json";
+  return fetch("/api/lamps/lamp-" + prefs.me.toLowerCase() + "/settings", { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, cache: "no-store", signal: AbortSignal.timeout(6000) })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+}
+function pullSettings() {
+  if (mode !== "live") return;
+  settingsApi("GET").then(function (s) {
+    prefs.bright = s.brightness; prefs.dur = String(s.durationSeconds); prefs.quiet = s.quietEnabled;
+    Object.keys(EFFECT).forEach(function (k) { if (EFFECT[k] === s.effect) prefs.effect = k; });
+    save(); renderLamp();
+  }).catch(function () { toast("讀不到燈的設定，先顯示這支手機存的"); });
+}
+function pushSettings() {
+  save();
+  if (mode !== "live") return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(function () {
+    settingsApi("PUT", { brightness: prefs.bright, effect: EFFECT[prefs.effect], durationSeconds: +prefs.dur, quietEnabled: !!prefs.quiet })
+      .then(function () { toast("已存好，燈 30 秒內會照著改"); }, function () { toast("沒有存到伺服器，請再試一次"); });
+  }, 500);
+}
 function save() { try { localStorage.setItem("lovelamp.v2", JSON.stringify(prefs)); } catch (e) {} }
 function peerOf(me) { return me === "A" ? "B" : "A"; }
 function peer() { return prefs.peerName || "他"; }
@@ -542,7 +567,7 @@ function poll() {
   }).catch(function () { setBadge("bad", "連線中斷，重試中…"); })
     .then(function () { busy = false; });
 }
-function start() { stop(); baseline = null; poll(); timer = setInterval(poll, POLL_MS); }
+function start() { stop(); baseline = null; pullSettings(); poll(); timer = setInterval(poll, POLL_MS); }
 function stop() { clearInterval(timer); timer = 0; }
 
 // ---------- 第一次設定 ----------
@@ -579,10 +604,10 @@ $("sForm").addEventListener("submit", function (e) {
 [].forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.addEventListener("click", function () { go(b.dataset.go); }); });
 $("calPrev").onclick = function () { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderDiary(); };
 $("calNext").onclick = function () { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderDiary(); };
-$("bright").addEventListener("input", function () { prefs.bright = +this.value; save(); $("bVal").textContent = prefs.bright + "%"; $("lampScene").innerHTML = lampScene(); });
-$("effect").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { prefs.effect = b.dataset.v; save(); pressed("effect", prefs.effect); } });
-$("dur").addEventListener("change", function () { prefs.dur = this.value; save(); });
-$("quiet").onclick = function () { prefs.quiet = !prefs.quiet; save(); renderLamp(); };
+$("bright").addEventListener("input", function () { prefs.bright = +this.value; pushSettings(); $("bVal").textContent = prefs.bright + "%"; $("lampScene").innerHTML = lampScene(); });
+$("effect").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { prefs.effect = b.dataset.v; pushSettings(); pressed("effect", prefs.effect); } });
+$("dur").addEventListener("change", function () { prefs.dur = this.value; pushSettings(); });
+$("quiet").onclick = function () { prefs.quiet = !prefs.quiet; pushSettings(); renderLamp(); };
 $("preview").onclick = function () { chime(); showGot(1, true); };
 ["myName", "peerName", "since"].forEach(function (id) { $(id).addEventListener("input", function () { prefs[id] = this.value.trim(); save(); renderAll(); }); });
 $("catSeg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { prefs.cat = b.dataset.v; save(); renderAll(); } });
